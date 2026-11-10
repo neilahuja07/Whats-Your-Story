@@ -4,7 +4,6 @@ import Image from "next/image";
 import {
   Container,
   WideContainer,
-  SectionHeading,
   Eyebrow,
 } from "@/components/ui/Layout";
 import { Reveal } from "@/components/motion/Reveal";
@@ -86,6 +85,7 @@ export default async function CoreTeamPage() {
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                           loading={i < 3 ? "eager" : "lazy"}
+                          unoptimized
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center font-serif text-5xl text-gold-deep/40">

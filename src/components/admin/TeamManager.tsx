@@ -386,6 +386,7 @@ export function TeamManager() {
                                 width={56}
                                 height={56}
                                 className="h-full w-full object-cover object-top"
+                                unoptimized
                               />
                             ) : (
                               <div className="flex h-full w-full items-center justify-center font-serif text-lg text-gold-deep/50">
@@ -484,6 +485,7 @@ export function TeamManager() {
                             width={56}
                             height={56}
                             className="h-full w-full object-cover object-top"
+                                unoptimized
                           />
                         ) : (
                           <div className="flex h-full w-full items-center justify-center font-serif text-lg text-gold-deep/50">
@@ -664,7 +666,7 @@ function EditorForm({
             <h3 className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-charcoal">
               Profile picture
             </h3>
-            <div className="mt-4 aspect-[4/5] w-full overflow-hidden bg-beige border border-line">
+            <div className="mt-4 relative aspect-[4/5] w-full overflow-hidden bg-beige border border-line">
               {form.imageUrl ? (
                 <Image
                   src={form.imageUrl}
@@ -672,6 +674,7 @@ function EditorForm({
                   fill
                   sizes="280px"
                   className="object-cover object-top"
+                  unoptimized
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center font-serif text-3xl text-gold-deep/50">

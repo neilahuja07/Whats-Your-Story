@@ -84,6 +84,7 @@ export function Portrait({
         fill
         sizes={sizes}
         priority={priority}
+        unoptimized
         className="object-cover object-top"
       />
     </div>
