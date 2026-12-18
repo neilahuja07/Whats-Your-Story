@@ -109,20 +109,18 @@ export function storageUploadError(err: { message: string }): UploadError {
 }
 
 /**
- * Validate a portrait and store it in Supabase Storage under `founder/`
- * (used for the founder photograph, which is not attached to a story).
- *
- * @returns the public URL and the Storage object path
- * @throws UploadError with a user-safe message when validation/upload fails
+ * Shared helper to validate and store an image under a specific folder in
+ * the `story-images` bucket (`founder/`, `team/`, `events/`).
  */
-export async function saveFounderPortraitToStorage(
+async function saveImageToStorageFolder(
+  folder: "founder" | "team" | "events",
   file: UploadedImage,
-  personName: string,
+  label: string,
 ): Promise<{ publicUrl: string; fileName: string; format: ImageFormat }> {
-  const format = validateImageBytes(file.buffer, file.declaredName || "portrait");
+  const format = validateImageBytes(file.buffer, file.declaredName || "image");
 
   const supabase = await createSupabaseServerClient();
-  const objectPath = `founder/${uid()}-${descriptiveFileName(personName, format)}`;
+  const objectPath = `${folder}/${uid()}-${descriptiveFileName(label, format)}`;
   const contentType =
     format === "jpeg" ? "image/jpeg" : format === "png" ? "image/png" : "image/webp";
 
@@ -139,6 +137,20 @@ export async function saveFounderPortraitToStorage(
 }
 
 /**
+ * Validate a portrait and store it in Supabase Storage under `founder/`
+ * (used for the founder photograph, which is not attached to a story).
+ *
+ * @returns the public URL and the Storage object path
+ * @throws UploadError with a user-safe message when validation/upload fails
+ */
+export async function saveFounderPortraitToStorage(
+  file: UploadedImage,
+  personName: string,
+): Promise<{ publicUrl: string; fileName: string; format: ImageFormat }> {
+  return saveImageToStorageFolder("founder", file, personName);
+}
+
+/**
  * Validate a portrait and store it in Supabase Storage under `team/`
  * (used for Core Team member photographs).
  *
@@ -149,21 +161,19 @@ export async function saveTeamPortraitToStorage(
   file: UploadedImage,
   personName: string,
 ): Promise<{ publicUrl: string; fileName: string; format: ImageFormat }> {
-  const format = validateImageBytes(file.buffer, file.declaredName || "portrait");
+  return saveImageToStorageFolder("team", file, personName);
+}
 
-  const supabase = await createSupabaseServerClient();
-  const objectPath = `team/${uid()}-${descriptiveFileName(personName, format)}`;
-  const contentType =
-    format === "jpeg" ? "image/jpeg" : format === "png" ? "image/png" : "image/webp";
-
-  const upload = await supabase.storage
-    .from(STORAGE_BUCKET)
-    .upload(objectPath, file.buffer, { contentType, upsert: false });
-  if (upload.error) throw storageUploadError(upload.error);
-
-  const { data } = supabase.storage
-    .from(STORAGE_BUCKET)
-    .getPublicUrl(objectPath);
-
-  return { publicUrl: data.publicUrl, fileName: objectPath, format };
+/**
+ * Validate an event image and store it in Supabase Storage under `events/`
+ * (used for Events page images).
+ *
+ * @returns the public URL and the Storage object path
+ * @throws UploadError with a user-safe message when validation/upload fails
+ */
+export async function saveEventImageToStorage(
+  file: UploadedImage,
+  eventTitle: string,
+): Promise<{ publicUrl: string; fileName: string; format: ImageFormat }> {
+  return saveImageToStorageFolder("events", file, eventTitle);
 }

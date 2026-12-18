@@ -9,6 +9,7 @@ import {
   LogOut,
   Image as ImageIcon,
   Users,
+  CalendarDays,
 } from "lucide-react";
 import { getCurrentAdmin, signOutAdmin } from "@/lib/auth";
 import { Wordmark } from "@/components/Navbar";
@@ -25,6 +26,7 @@ const NAV = [
   { href: "/admin/portraits", label: "Portraits", icon: ImageIcon },
   { href: "/admin/founder", label: "Founder", icon: UserRound },
   { href: "/admin/team", label: "Core Team", icon: Users },
+  { href: "/admin/events", label: "Events", icon: CalendarDays },
   { href: "/admin/content", label: "Site Content", icon: FileText },
 ];
 

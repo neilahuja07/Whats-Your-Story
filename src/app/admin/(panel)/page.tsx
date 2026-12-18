@@ -31,6 +31,13 @@ const ACTION_LABELS: Record<string, string> = {
   "portrait.verified": "Verified a photograph",
   "founder.updated": "Updated founder profile",
   "content.updated": "Updated site content",
+  "event.created": "Created an event",
+  "event.updated": "Updated an event",
+  "event.published": "Published an event",
+  "event.unpublished": "Unpublished an event",
+  "event.reordered": "Reordered events",
+  "event.deleted": "Deleted an event",
+  "event.image.uploaded": "Uploaded an event image",
 };
 
 export default async function AdminDashboard() {

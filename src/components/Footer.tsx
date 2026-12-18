@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { href: "/stories", label: "Discover Stories" },
   { href: "/about", label: "About Us" },
   { href: "/core-team", label: "Core Team" },
+  { href: "/events", label: "Events" },
   { href: "/founder", label: "The Founder" },
   { href: "/share", label: "Share Your Story" },
 ];

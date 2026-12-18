@@ -213,3 +213,25 @@ export interface TeamMember {
   createdAt: string;
   updatedAt: string;
 }
+
+/**
+ * An Event managed via Admin → Events.
+ *
+ * Images (1–2) live in the public `story-images` Storage bucket under `events/`.
+ * Only events with `isPublished = true` are returned to anonymous visitors.
+ */
+export interface EventItem {
+  id: string;
+  title: string;
+  /** Sanitised rich text (paragraphs, headings, lists, links). */
+  description: string;
+  image1Url: string;
+  image1Alt: string;
+  image2Url: string;
+  image2Alt: string;
+  linkedinUrl: string;
+  displayOrder: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
